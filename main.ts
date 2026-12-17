@@ -19,8 +19,9 @@
 
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
-const inDir = process.argv[2] || '/input';
-const outDir = process.argv[3] || '/output';
+const inDir = process.argv[2] || process.env.MAKEFUN_INPUT_DIR || '/input';
+const outDir =
+  process.argv[3] || process.env.MAKEFUN_OUTPUT_DIR || '/output';
 const name = readdirSync(inDir)[0];
 const buf = readFileSync(inDir + '/' + name);
 const n = buf.length;
